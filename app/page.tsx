@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, type Variants } from 'framer-motion';
 import EmailGate from '@/components/EmailGate';
 import SocialLinks from '@/components/SocialLinks';
 
@@ -68,12 +68,12 @@ const pillars = [
   },
 ];
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, delay: i * 0.1, ease: 'easeOut' },
+    transition: { duration: 0.4, delay: i * 0.1, ease: 'easeOut' as const },
   }),
 };
 
