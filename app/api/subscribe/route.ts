@@ -9,28 +9,36 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
     }
 
-    // Submit to Loops if API key is configured
-    const loopsApiKey = process.env.LOOPS_API_KEY;
-    if (loopsApiKey) {
-      const loopsRes = await fetch('https://app.loops.so/api/v1/contacts/create', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${loopsApiKey}`,
-        },
-        body: JSON.stringify({
-          email,
-          source: 'NonTargetStandOut',
-          subscribed: true,
-        }),
-      });
+    // Submit to Beehiiv if credentials are configured
+    const beehiivApiKey = process.env.BEEHIIV_API_KEY;
+    const beehiivPublicationId = process.env.BEEHIIV_PUBLICATION_ID;
 
-      if (!loopsRes.ok) {
-        const data = await loopsRes.json().catch(() => ({}));
-        // Loops returns 409 if contact already exists. That's fine.
-        if (loopsRes.status !== 409) {
-          console.error('Loops error:', data);
+    if (beehiivApiKey && beehiivPublicationId) {
+      const beehiivRes = await fetch(
+        `https://api.beehiiv.com/v2/publications/${beehiivPublicationId}/subscriptions`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${beehiivApiKey}`,
+          },
+          body: JSON.stringify({
+            email,
+            reactivate_existing: true,
+            send_welcome_email: true,
+            utm_source: 'nontargetstandout',
+            utm_medium: 'website',
+            utm_campaign: 'playbook_gate',
+            referring_site: 'nontargetstandout.com',
+          }),
         }
+      );
+
+      if (!beehiivRes.ok) {
+        const data = await beehiivRes.json().catch(() => ({}));
+        console.error('Beehiiv error:', beehiivRes.status, data);
+        // Don't fail the whole request if Beehiiv has a hiccup.
+        // Still grant playbook access so the user isn't blocked.
       }
     }
 
