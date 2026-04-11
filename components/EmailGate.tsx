@@ -3,7 +3,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
-export default function EmailGate() {
+type EmailGateProps = {
+  redirectTo?: string;
+  buttonLabel?: string;
+};
+
+export default function EmailGate({ redirectTo = '/playbook', buttonLabel = 'Get the Playbook' }: EmailGateProps = {}) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -32,9 +37,8 @@ export default function EmailGate() {
       }
 
       setStatus('success');
-      // Redirect to playbook after a short delay
       setTimeout(() => {
-        window.location.href = '/playbook';
+        window.location.href = redirectTo;
       }, 800);
     } catch (err) {
       setStatus('error');
@@ -71,7 +75,7 @@ export default function EmailGate() {
           disabled={status === 'loading'}
           className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold px-6 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.98] whitespace-nowrap"
         >
-          {status === 'loading' ? 'Sending...' : 'Get the Playbook'}
+          {status === 'loading' ? 'Sending...' : buttonLabel}
         </button>
       </div>
       {status === 'error' && (
