@@ -3,6 +3,12 @@ import { MBAPlaybookSidebar, MBAPlaybookMobileNav } from '@/components/mba-playb
 import ProgressBar from '@/components/playbook/ui/ProgressBar';
 import SocialLinks from '@/components/SocialLinks';
 import MBALandscape from '@/components/mba-playbook/MBALandscape';
+import MBATimeline from '@/components/mba-playbook/MBATimeline';
+import MBAResume from '@/components/mba-playbook/MBAResume';
+import StoryDiscovery from '@/components/mba-playbook/StoryDiscovery';
+import EssayTypes from '@/components/mba-playbook/EssayTypes';
+import AdmissionsVoice from '@/components/mba-playbook/AdmissionsVoice';
+import UnderdogEdge from '@/components/mba-playbook/UnderdogEdge';
 
 export const metadata = {
   title: 'MBA Standout | The Deferred MBA Playbook',
@@ -76,6 +82,12 @@ export default function MBAPlaybookPage() {
 
             {/* Sections */}
             <MBALandscape />
+            <MBATimeline />
+            <MBAResume />
+            <StoryDiscovery />
+            <EssayTypes />
+            <AdmissionsVoice />
+            <UnderdogEdge />
 
             {/* Footer */}
             <footer className="border-t border-black/[0.06] py-10">
