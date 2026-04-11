@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NonTargetStandOut | The Consulting Recruiting Playbook",
-  description: "The exact strategy that helped a non-target student land offers at MBB, Tier 2, and boutique consulting firms. Networking, resume, behavioral, and case prep.",
+  title: "Standout | Playbooks for non-target students",
+  description: "Free playbooks from a non-target student who landed MBB and Oliver Wyman for consulting, and four M7 deferred MBA admits. No generic advice — just what actually worked.",
 };
 
 export default function RootLayout({
