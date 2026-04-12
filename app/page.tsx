@@ -96,9 +96,8 @@ export default function Home() {
       {/* Product cards */}
       <section className="max-w-5xl mx-auto px-6 pb-16">
         <div className="grid md:grid-cols-2 gap-6">
-          {products.map((p, i) => (
-            <FadeInSection key={p.eyebrow} delay={i * 0.1}>
-              <div className="h-full flex flex-col bg-white border border-black/[0.06] shadow-sm rounded-2xl p-8 hover:shadow-md transition-shadow">
+          {products.map((p) => (
+            <div key={p.eyebrow} className="h-full flex flex-col bg-white border border-black/[0.06] shadow-sm rounded-2xl p-8 hover:shadow-md transition-shadow">
                 <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3">{p.eyebrow}</p>
                 <h2 className="text-2xl font-bold text-[#1a1a18] mb-3">{p.title}</h2>
                 <p className="text-[#615d59] leading-relaxed mb-5">{p.description}</p>
@@ -110,11 +109,10 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-auto">
-                  <EmailGate redirectTo={p.redirectTo} buttonLabel={p.cta} />
-                </div>
+              <div className="mt-auto">
+                <EmailGate redirectTo={p.redirectTo} buttonLabel={p.cta} />
               </div>
-            </FadeInSection>
+            </div>
           ))}
         </div>
       </section>
