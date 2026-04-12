@@ -33,7 +33,7 @@ const products = [
       { label: 'Sections', value: '7' },
     ],
     redirectTo: '/playbook',
-    cta: 'Get the Consulting Playbook',
+    cta: 'Get the Playbook',
   },
   {
     eyebrow: 'MBA Standout',
@@ -45,7 +45,7 @@ const products = [
       { label: 'Sections', value: '7' },
     ],
     redirectTo: '/mba',
-    cta: 'Get the MBA Playbook',
+    cta: 'Get the Playbook',
   },
 ];
 
