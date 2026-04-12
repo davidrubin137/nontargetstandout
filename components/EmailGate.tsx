@@ -6,9 +6,10 @@ import { motion } from 'framer-motion';
 type EmailGateProps = {
   redirectTo?: string;
   buttonLabel?: string;
+  compact?: boolean;
 };
 
-export default function EmailGate({ redirectTo = '/playbook', buttonLabel = 'Get the Playbook' }: EmailGateProps = {}) {
+export default function EmailGate({ redirectTo = '/playbook', buttonLabel = 'Get the Playbook', compact = false }: EmailGateProps = {}) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -59,8 +60,8 @@ export default function EmailGate({ redirectTo = '/playbook', buttonLabel = 'Get
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md mx-auto">
-      <div className="flex flex-col sm:flex-row gap-3">
+    <form onSubmit={handleSubmit} className={`w-full ${compact ? '' : 'max-w-md'} mx-auto`}>
+      <div className={`flex ${compact ? 'flex-col' : 'flex-col sm:flex-row'} gap-3`}>
         <input
           type="email"
           value={email}
@@ -68,12 +69,12 @@ export default function EmailGate({ redirectTo = '/playbook', buttonLabel = 'Get
           placeholder="your@email.com"
           required
           disabled={status === 'loading'}
-          className="flex-1 px-5 py-4 rounded-xl border border-black/10 bg-white text-[#1a1a18] placeholder:text-[#a39e98] focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition-all"
+          className={`flex-1 ${compact ? 'px-4 py-3' : 'px-5 py-4'} rounded-xl border border-black/10 bg-white text-[#1a1a18] placeholder:text-[#a39e98] focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition-all`}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold px-6 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.98] whitespace-nowrap"
+          className={`bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-semibold ${compact ? 'px-4 py-3' : 'px-6 py-4'} rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.98] whitespace-nowrap`}
         >
           {status === 'loading' ? 'Sending...' : buttonLabel}
         </button>

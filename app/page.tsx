@@ -110,7 +110,7 @@ export default function Home() {
                   ))}
                 </div>
               <div className="mt-auto">
-                <EmailGate redirectTo={p.redirectTo} buttonLabel={p.cta} />
+                <EmailGate redirectTo={p.redirectTo} buttonLabel={p.cta} compact />
               </div>
             </div>
           ))}
